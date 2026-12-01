@@ -29,14 +29,19 @@ Check the actual direction, wiring and mechanical limits before enabling motion.
 | Shooter | Shooter Output (%) slider, default 50%, range 0–75%; B shooter, A feeder |
 | Shot Tuning | Gated autonomous firing setup and status |
 | Hood | Hood command/hold overview |
-| Intake / Intake Arm | Roller and arm diagnostics |
+| Intake | Roller and arm status, motion timeout and commanded output |
 | Vision | HUB aim status, safety interlocks, calibration enable flags |
 | Vision Diagnostics | Camera measurements, 3-D setup, vision fusion details |
+| HUB V3 | Active HUB tracker lock, target age, bearing, distance and heading preview |
+| HUB Tag Debug | Legacy V2 per-tag gating and 3-D telemetry, for comparison only |
+| Mechanism Diagnostics | Shooter, feeder, intake and gamepad electrical/control diagnostics |
 | Drive Diagnostics | navX2, robot velocity and per-module telemetry |
 | PathPlanner Diagnostics | Active path and trajectory-following data |
 | Hood Diagnostics | Encoder and motion-limit diagnostics |
 
 **Feeder troubleshooting:** `Feeder Speed (%)` is only the requested duty-cycle percentage; moving the slider does **not** turn on the motor. While TELEOP is enabled, hold A or tap `Shooter > Feeder Test (2 s)`, which automatically clears and stops within 2 seconds unless A is held. Verify `Mechanism Diagnostics > Controller Port 0 Connected`, `Raw Button 1 (A)`, `Feeder Speed Setpoint (%)`, `Feeder Command Active`, and `Feeder CAN 11/14 Applied (%)`. This helps distinguish wrong controller mode, slider=0, scheduler state, and CAN/motor wiring. The test does not override Disabled or Autonomous, and A/B remain independent. Keep the feeder clear of game pieces until its direction and actual hardware are verified.
+
+**The active HUB aim pipeline is V3 (`HubAimTrackerV3` + `HubAimHeadingV2`).** Older V2 telemetry is retained separately while V3 has not been physically validated. Do not delete the legacy source or its tests before that validation.
 
 **Dashboard layouts can retain old widgets from previous code versions.** If a removed widget remains visible, delete it from the saved Shuffleboard layout; code changes alone do not necessarily clear the saved client layout.
 
