@@ -348,7 +348,7 @@ public class RobotContainer {
     visionTab.addString("HUB Align Status", m_hubCenterAlign::getStatus);
     visionTab.addBoolean("HUB Auto Aim Active", () -> m_visionAlignEnabled);
     visionTab.addString("HUB Safety Status", this::getHubRotationBlocker);
-    visionTab.addString("HUB Aim Source", m_hubCenterAlign::getSource);
+    visionDebugTab.addString("HUB Aim Source", m_hubCenterAlign::getSource);
     // Read-only V3 numbers have their OWN tab, separate from V2 diagnostics.
     ShuffleboardTab hubV3Tab = Shuffleboard.getTab("HUB V3");
     hubV3Tab.addString("V3 Auto Aim Status", this::getHubRotationBlocker)
@@ -457,7 +457,8 @@ public class RobotContainer {
     hubTagDebugTab.addString("Tag 26 Full Details",
         m_hubRelativeTarget::getTag26Diagnostics)
         .withPosition(0, 6).withSize(8, 1);
-    visionTab.addBoolean("HUB Direct Fresh",
+    // V2 direct-target telemetry is diagnostic only; V3 is the active aim source.
+    visionDebugTab.addBoolean("HUB Direct Fresh",
         () -> m_hubRelativeTarget.isFresh(Timer.getFPGATimestamp()));
     visionDebugTab.addDouble("HUB Direct Tag Count",
         m_hubRelativeTarget::getLastTagCount);
@@ -474,7 +475,6 @@ public class RobotContainer {
     // "why does the robot not rotate?" without bypassing safety checks.
     visionDebugTab.addBoolean("HUB X Button Pressed", m_driverController::getXButton);
     visionDebugTab.addBoolean("HUB Teleop Enabled", DriverStation::isTeleopEnabled);
-    visionTab.addString("HUB Turn Blocker", this::getHubRotationBlocker);
     visionTab.addDouble("HUB Turn Command (%)", () -> m_lastHubTurnOutput * 100.0);
     visionTab.addDouble("HUB Error (deg)",
         m_hubCenterAlign::getHeadingErrorDegrees);
